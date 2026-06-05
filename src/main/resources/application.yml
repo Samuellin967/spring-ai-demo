@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+# 设为 true 则启动时自动跑一遍 ChatDemoRunner 的 3 个示例；默认关闭，作为纯接口服务常驻
+demo:
+  run-on-startup: false
+
+spring:
+  main:
+    banner-mode: "off"
+  ai:
+    openai:
+      # 美团 AIGC 网关的 OpenAI 兼容端点
+      base-url: https://aigc.sankuai.com
+      # Bearer 鉴权用的就是 appid（appkey 在此端点不使用）；值由环境变量 AIGC_API_KEY 提供，不入库
+      api-key: ${AIGC_API_KEY}
+      chat:
+        completions-path: /v1/openai/native/chat/completions
+        options:
+          model: deepseek-v4-pro
+          temperature: 0.7
+          # deepseek-v4-pro 是推理模型，会先消耗 token 思考，需留足额度
+          max-tokens: 2048
+
+logging:
+  level:
+    root: WARN
+    com.sankuai.ai.springaidemo: INFO
+    # 屏蔽 macOS 下无害的 Netty DNS 原生库告警
+    io.netty.resolver.dns: "OFF"

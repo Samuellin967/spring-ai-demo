@@ -1,10 +1,6 @@
 server:
   port: 8080
 
-# 设为 true 则启动时自动跑一遍 ChatDemoRunner 的 3 个示例；默认关闭，作为纯接口服务常驻
-demo:
-  run-on-startup: false
-
 spring:
   main:
     banner-mode: "off"
